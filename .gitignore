@@ -1,0 +1,7 @@
+# Exclude large/copyrighted PDF textbook scans and OS artifacts
+*.pdf
+*.PDF
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

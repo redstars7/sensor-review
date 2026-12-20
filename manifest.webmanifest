@@ -1,0 +1,18 @@
+{
+  "name": "智能检测技术与传感器 · 全覆盖复习系统",
+  "short_name": "传感复习",
+  "description": "《智能检测技术与传感器（第二版）》全书14章全覆盖移动端交互复习与刷题系统",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="传感复习" />
+  <title>《智能检测技术与传感器（第二版）》移动端全覆盖复习系统</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Persistent Sidebar / Mobile Slide Drawer -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <div class="brand-logo">传</div>
+          <div>
+            <div class="brand-title">智能检测技术与传感器</div>
+            <div class="brand-sub">第二版 · 全书14章全覆盖</div>
+          </div>
+        </div>
+        <div class="brand-progress">
+          <div class="prog-label">
+            <span>全书掌握进度</span>
+            <span id="global-prog-text">0 / 48 节 (0%)</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="global-prog-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <nav class="sidebar-scroll" id="sidebar-nav" aria-label="课程导航"></nav>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="打开目录">☰</button>
+
+        <div class="topbar-mobile-title" id="topbar-mobile-title">传感技术复习</div>
+
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="search" id="global-search" placeholder="搜索知识点、传感器、公式、习题或页码（P45 / 霍尔 / 电桥）..." autocomplete="off" />
+          <span class="search-kbd">Ctrl K</span>
+          <div class="search-dropdown" id="search-dropdown"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="tool-btn mobile-only-btn" id="btn-mobile-search" aria-label="搜索" title="全书搜索">🔍</button>
+          <button class="tool-btn" id="btn-cloze" title="遮住核心词与公式右侧，点击揭晓（快捷键 C）">
+            <span class="btn-ico">👁</span><span class="btn-txt">背诵挖空</span>
+          </button>
+          <button class="tool-btn desktop-only-btn" id="btn-cloze-reveal" style="display:none;">全部揭晓</button>
+          <button class="tool-btn desktop-only-btn" id="btn-sprint" title="高亮核心必考模块">⚡ 冲刺模式</button>
+          <button class="tool-btn desktop-only-btn" id="btn-theme" title="切换明亮 / 护眼 / 深色主题">☀ 明亮</button>
+          <button class="tool-btn" id="btn-settings" aria-label="设置与更多工具" title="主题、字号、工具与备份">⚙</button>
+        </div>
+      </header>
+
+      <main class="content-wrap" id="main-content">
+        <div class="card">正在加载全书复习数据……</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Thumb-Zone Cloze Bar (visible when Cloze Mode is ON) -->
+  <div class="cloze-fab" id="cloze-fab" aria-label="背诵挖空快捷条">
+    <span class="cloze-fab-stat" id="cloze-fab-stat">🙈 挖空已开</span>
+    <button class="cloze-fab-btn" id="fab-reveal-next">逐个揭晓</button>
+    <button class="cloze-fab-btn" id="fab-reveal-all">全部揭晓</button>
+    <button class="cloze-fab-btn close" id="fab-cloze-off">退出</button>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="底部导航">
+    <button class="bnav-item" data-bnav="home">
+      <span class="bnav-ico">🏠</span><span class="bnav-lbl">总览</span>
+    </button>
+    <button class="bnav-item" data-bnav="chapters">
+      <span class="bnav-ico">📖</span><span class="bnav-lbl">章节</span>
+    </button>
+    <button class="bnav-item bnav-center" data-bnav="sprint">
+      <span class="bnav-pill">⚡</span><span class="bnav-lbl">速刷</span>
+    </button>
+    <button class="bnav-item" data-bnav="flashcards">
+      <span class="bnav-ico">🃏</span><span class="bnav-lbl">闪卡</span>
+    </button>
+    <button class="bnav-item" data-bnav="practice">
+      <span class="bnav-ico">✍</span><span class="bnav-lbl">刷题</span>
+    </button>
+  </nav>
+
+  <!-- Full-Screen Mobile/Quick Search Modal -->
+  <div class="modal-backdrop" id="search-modal">
+    <div class="modal-panel search-modal-panel">
+      <div class="modal-head">
+        <div class="modal-search-wrap">
+          <span>🔍</span>
+          <input type="search" id="modal-search-input" placeholder="输入关键词、传感器、公式或页码..." autocomplete="off" />
+        </div>
+        <button class="modal-close" id="search-modal-close">取消</button>
+      </div>
+      <div class="hot-tags" id="search-hot-tags">
+        <span class="hot-lbl">高频热搜：</span>
+        <button class="hot-chip" data-hot="电桥">直流电桥</button>
+        <button class="hot-chip" data-hot="阻尼">二阶阻尼</button>
+        <button class="hot-chip" data-hot="电荷放大器">电荷放大器</button>
+        <button class="hot-chip" data-hot="霍尔">霍尔效应</button>
+        <button class="hot-chip" data-hot="冷端">冷端补偿</button>
+        <button class="hot-chip" data-hot="三线制">三线制</button>
+        <button class="hot-chip" data-hot="数值孔径">光纤NA</button>
+        <button class="hot-chip" data-hot="DS18B20">DS18B20</button>
+        <button class="hot-chip" data-hot="热释电">热释电</button>
+      </div>
+      <div class="modal-search-results" id="modal-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Chapter Quick-Jump Bottom Sheet (Mobile) -->
+  <div class="sheet-backdrop" id="chapter-sheet">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <strong>📖 选择章节（全书 14 章）</strong>
+        <button class="sheet-close" data-close-sheet="chapter-sheet">✕</button>
+      </div>
+      <div class="sheet-body" id="chapter-sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Extra Tools Bottom Sheet -->
+  <div class="sheet-backdrop" id="settings-sheet">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <strong>⚙ 阅读设置与专项工具</strong>
+        <button class="sheet-close" data-close-sheet="settings-sheet">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-group">
+          <div class="sheet-lbl">专项复习入口</div>
+          <div class="sheet-tool-grid">
+            <button class="sheet-tool-card" data-sheet-go="formulas"><span>∑</span><strong>公式速查</strong></button>
+            <button class="sheet-tool-card" data-sheet-go="comparisons"><span>⚖</span><strong>横向对比</strong></button>
+            <button class="sheet-tool-card" data-sheet-go="simulators"><span>🧪</span><strong>原理实验</strong></button>
+            <button class="sheet-tool-card" data-sheet-go="sprint"><span>⚡</span><strong>碎片速刷</strong></button>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <div class="sheet-lbl">阅读主题</div>
+          <div class="seg-control" id="seg-theme">
+            <button data-set-theme="light">☀ 明亮</button>
+            <button data-set-theme="sepia">📖 护眼纸感</button>
+            <button data-set-theme="dark">🌙 深夜护眼</button>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <div class="sheet-lbl">正文字号（适合手机阅读）</div>
+          <div class="seg-control" id="seg-font">
+            <button data-set-font="sm">紧凑</button>
+            <button data-set-font="md">标准</button>
+            <button data-set-font="lg">大字舒适</button>
+          </div>
+        </div>
+        <div class="sheet-group">
+          <div class="sheet-lbl">复习辅助</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-chip" id="sheet-toggle-sprint">⚡ 冲刺模式（高亮核心必考）</button>
+            <button class="btn-chip" id="sheet-export">💾 导出学习进度</button>
+            <button class="btn-chip" id="sheet-import">📂 导入学习进度</button>
+            <input type="file" id="global-import-file" accept=".json" style="display:none" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Engines -->
+  <script src="assets/math-render.js"></script>
+  <script src="assets/diagrams.js"></script>
+  <script src="assets/simulators.js"></script>
+
+  <!-- Textbook Metadata & Full 14-Chapter Modules -->
+  <script src="data/meta.js"></script>
+  <script src="data/ch00.js"></script>
+  <script src="data/ch01.js"></script>
+  <script src="data/ch02.js"></script>
+  <script src="data/ch03.js"></script>
+  <script src="data/ch04.js"></script>
+  <script src="data/ch05.js"></script>
+  <script src="data/ch06.js"></script>
+  <script src="data/ch07.js"></script>
+  <script src="data/ch08.js"></script>
+  <script src="data/ch09.js"></script>
+  <script src="data/ch10.js"></script>
+  <script src="data/ch11.js"></script>
+  <script src="data/ch12.js"></script>
+  <script src="data/ch13.js"></script>
+
+  <!-- App Controller -->
+  <script src="assets/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
